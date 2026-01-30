@@ -27,13 +27,12 @@ RUN wget -O /tmp/dart-sass.tar.gz https://github.com/sass/dart-sass/releases/dow
     && tar -xzf /tmp/dart-sass.tar.gz -C /usr/local/bin --strip-components=1 \
     && rm /tmp/dart-sass.tar.gz
 
+WORKDIR /src
+
 COPY package-lock.json .
 COPY package.json .
 
-RUN npm ci --verbose || true
-
-# Set working directory
-WORKDIR /src
+RUN npm ci --verbose
 
 # Default command
 CMD ["hugo", "--gc", "--minify", "--baseURL", "https://kokkos.org/"]
